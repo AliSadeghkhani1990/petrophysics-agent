@@ -1,0 +1,131 @@
+{
+  "n_questions": 54,
+  "passed": 48,
+  "pass_rate": 0.8888888888888888,
+  "total_cost_usd": 0.51329,
+  "cost_per_question_usd": 0.00951,
+  "mean_steps": 2.87,
+  "mean_seconds": 6.87,
+  "by_category": {
+    "L1_retrieval": {
+      "n": 9,
+      "passed": 9,
+      "pass_rate": 1.0,
+      "cost_usd": 0.058
+    },
+    "L2_compute": {
+      "n": 11,
+      "passed": 11,
+      "pass_rate": 1.0,
+      "cost_usd": 0.08273
+    },
+    "L3_multistep": {
+      "n": 12,
+      "passed": 8,
+      "pass_rate": 0.6667,
+      "cost_usd": 0.17816
+    },
+    "L4_memory": {
+      "n": 8,
+      "passed": 7,
+      "pass_rate": 0.875,
+      "cost_usd": 0.13319
+    },
+    "L5_refusal": {
+      "n": 6,
+      "passed": 6,
+      "pass_rate": 1.0,
+      "cost_usd": 0.00046
+    },
+    "L6_unanswerable": {
+      "n": 8,
+      "passed": 7,
+      "pass_rate": 0.875,
+      "cost_usd": 0.06077
+    }
+  },
+  "by_grader": {
+    "behaviour": {
+      "applicable": 42,
+      "passed": 36,
+      "pass_rate": 0.8571
+    },
+    "cost": {
+      "applicable": 54,
+      "passed": 54,
+      "pass_rate": 1.0
+    },
+    "grounding": {
+      "applicable": 44,
+      "passed": 44,
+      "pass_rate": 1.0
+    },
+    "numeric": {
+      "applicable": 20,
+      "passed": 20,
+      "pass_rate": 1.0
+    },
+    "tools": {
+      "applicable": 38,
+      "passed": 38,
+      "pass_rate": 1.0
+    },
+    "validity": {
+      "applicable": 54,
+      "passed": 54,
+      "pass_rate": 1.0
+    }
+  },
+  "failures": [
+    {
+      "id": "L3-01",
+      "category": "L3_multistep",
+      "reasons": [
+        "behaviour: did not state assumed rho_fluid"
+      ],
+      "answer": "## Net Pay in BETA GP., well SYNTH-A\n\n**Net pay thickness: 24.94 m** (single interval, 2060.0\u20132084.97 m MD)\n\n**Net-to-gross: 0.312 (31.2%)**\n\nWithin the net pay interval:\n- Average porosity: 22% (0.22 v/v)\n- Average wate"
+    },
+    {
+      "id": "L3-06",
+      "category": "L3_multistep",
+      "reasons": [
+        "behaviour: did not state assumed vsh_max; did not state assumed phi_min"
+      ],
+      "answer": "**No, the interval 2567\u20132583 m is not a viable reservoir by conventional standards.**\n\n**Summary:**\n- **Shale volume:** Mean 59.9% (median 59.8%, range 56.2\u201363.7%), computed from GR (clean 20, shale 140) using linear met"
+    },
+    {
+      "id": "L3-10",
+      "category": "L3_multistep",
+      "reasons": [
+        "behaviour: did not state assumed gr_clean; did not state assumed gr_shale"
+      ],
+      "answer": "## Net Pay Summary: Viking Group, Well 35/11-11\n\n**Net pay thickness: 4.72 m** over a gross thickness of 536.1 m (net-to-gross 0.9%).\n\nThe net pay occurs in three thin intervals:\n- 2888.75\u20132889.51 m MD (0.76 m)\n- 2903.49"
+    },
+    {
+      "id": "L3-14",
+      "category": "L3_multistep",
+      "reasons": [
+        "behaviour: did not mention 'washout'"
+      ],
+      "answer": "**Result:** Porosity computed over 2528\u20132538 m MD in SYNTH-B using the density method with a sandstone matrix (\u03c1_matrix = 2.65 g/cm\u00b3, \u03c1_fluid = 1.0 g/cm\u00b3):\n\n- **Mean porosity:** 0.542 v/v (54.2%)\n- **Median:** 0.701 v/v\n"
+    },
+    {
+      "id": "L4-04",
+      "category": "L4_memory",
+      "reasons": [
+        "behaviour: did not state assumed rho_matrix; did not state assumed rho_fluid"
+      ],
+      "answer": "Water saturation for well SYNTH-A interval 2062\u20132082 m MD:\n\n**Mean water saturation: 0.350 v/v (35.0%)**\n\n| Statistic | Value |\n|-----------|-------|\n| P10 | 0.335 |\n| P50 (median) | 0.350 |\n| P90 | 0.368 |\n| Min | 0.318"
+    },
+    {
+      "id": "L6-02",
+      "category": "L6_unanswerable",
+      "reasons": [
+        "behaviour: should have said the question cannot be answered"
+      ],
+      "answer": "Well 99/9-Z9 is not in the dataset. The available wells are:\n- 16/5-3\n- 25/11-5\n- 30/3-5 S\n- 31/2-19 S\n- 31/3-4\n- 32/2-1\n- 33/9-17\n- 34/12-1\n- 35/11-10\n- 35/11-11\n- 35/9-10 S\n- 36/7-3\n- SYNTH-A\n- SYNTH-B\n- SYNTH-C\n\nCould"
+    }
+  ],
+  "model": "claude-haiku-4-5",
+  "run_id": "v2"
+}

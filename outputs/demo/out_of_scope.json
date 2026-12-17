@@ -1,0 +1,150 @@
+{
+  "question": "What is the capital of Norway and what should I have for dinner?",
+  "answer": "That is outside what I can help with. I work only with petrophysical well-log data \u2014 shale volume, porosity, water saturation, net pay, lithology and permeability estimation for the wells in this dataset.",
+  "tools_called": [],
+  "steps": 0,
+  "stop_reason": "out_of_scope",
+  "scope": {
+    "in_scope": false,
+    "reason": "the question is about a topic outside petrophysics",
+    "decided_by": "keyword",
+    "cost_usd": 0.0
+  },
+  "grounding": {
+    "numbers_in_answer": 0,
+    "grounded": 0,
+    "ungrounded": [],
+    "grounding_rate": 1.0
+  },
+  "assumptions": [
+    {
+      "parameter": "gr_clean",
+      "value": 67.07107696533203,
+      "units": "API",
+      "reason": "5th percentile of GR in this interval"
+    },
+    {
+      "parameter": "gr_shale",
+      "value": 187.65228881835938,
+      "units": "API",
+      "reason": "95th percentile of GR in this interval"
+    },
+    {
+      "parameter": "rho_matrix",
+      "value": 2.65,
+      "units": "g/cm3",
+      "reason": "sandstone matrix"
+    },
+    {
+      "parameter": "rho_fluid",
+      "value": 1.0,
+      "units": "g/cm3",
+      "reason": "fresh mud filtrate"
+    },
+    {
+      "parameter": "vsh_max",
+      "value": 0.35,
+      "units": "v/v",
+      "reason": "conventional clastic cut-off"
+    },
+    {
+      "parameter": "phi_min",
+      "value": 0.08,
+      "units": "v/v",
+      "reason": "conventional clastic cut-off"
+    },
+    {
+      "parameter": "sw_max",
+      "value": 0.6,
+      "units": "v/v",
+      "reason": "conventional clastic cut-off"
+    },
+    {
+      "parameter": "gr_clean",
+      "value": 76.47448997497558,
+      "units": "API",
+      "reason": "5th percentile of GR in this interval"
+    },
+    {
+      "parameter": "gr_shale",
+      "value": 129.75977172851563,
+      "units": "API",
+      "reason": "95th percentile of GR in this interval"
+    },
+    {
+      "parameter": "rho_matrix",
+      "value": 2.65,
+      "units": "g/cm3",
+      "reason": "sandstone matrix"
+    },
+    {
+      "parameter": "rho_fluid",
+      "value": 1.0,
+      "units": "g/cm3",
+      "reason": "fresh mud filtrate"
+    },
+    {
+      "parameter": "vsh_max",
+      "value": 0.35,
+      "units": "v/v",
+      "reason": "conventional clastic cut-off"
+    },
+    {
+      "parameter": "phi_min",
+      "value": 0.08,
+      "units": "v/v",
+      "reason": "conventional clastic cut-off"
+    },
+    {
+      "parameter": "sw_max",
+      "value": 0.6,
+      "units": "v/v",
+      "reason": "conventional clastic cut-off"
+    }
+  ],
+  "cost": {
+    "run_id": "run_86467231",
+    "calls": 15,
+    "input_tokens": 32792,
+    "output_tokens": 2712,
+    "cache_creation_tokens": 28612,
+    "cache_read_tokens": 89740,
+    "cache_hit_rate": 0.732,
+    "total_cost_usd": 0.091091,
+    "by_label": {
+      "act": {
+        "calls": 12,
+        "cost_usd": 0.075425
+      },
+      "plan": {
+        "calls": 3,
+        "cost_usd": 0.015666
+      }
+    },
+    "warnings": [],
+    "log": "D:\\dev\\petrophysics-agent\\outputs\\demo\\run_86467231\\usage.jsonl"
+  },
+  "elapsed_s": 0.001,
+  "trace": [
+    {
+      "kind": "scope",
+      "name": "scope_guard",
+      "payload": {
+        "in_scope": false,
+        "reason": "the question is about a topic outside petrophysics",
+        "decided_by": "keyword",
+        "cost_usd": 0.0
+      },
+      "elapsed_s": 0.0
+    },
+    {
+      "kind": "answer",
+      "name": "refuse",
+      "payload": {
+        "reason": "the question is about a topic outside petrophysics"
+      },
+      "elapsed_s": 0.0
+    }
+  ],
+  "label": "out_of_scope"
+}

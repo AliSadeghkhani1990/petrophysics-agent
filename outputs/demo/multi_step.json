@@ -1,0 +1,332 @@
+{
+  "question": "What is the net pay in the Viking Group of well 35/11-11? Use the Larionov older-rocks method for shale volume and Rw of 0.05 ohm.m.",
+  "answer": "## Net Pay Summary for Viking Group, Well 35/11-11\n\n**Net pay: 4.72 m** (3 intervals totalling 0.9% net-to-gross)\n\nThe flagged pay intervals are:\n- 2888.75\u20132889.51 m (0.76 m)\n- 2903.49\u20132904.10 m (0.61 m)\n- 3004.27\u20133005.18 m (0.91 m)\n\n**Parameters and assumptions:**\n- Shale volume: Larionov older-rocks method with GR clean = 67.1 API (5th percentile), GR shale = 187.7 API (95th percentile)\n- Porosity: density method with sandstone matrix (2.65 g/cm\u00b3) and fresh mud filtrate (1.0 g/cm\u00b3)\n- Water saturation: Archie's equation with Rw = 0.05 ohm.m, a = 1.0, m = 2.0, n = 2.0\n- Net pay cut-offs: Vsh \u2264 0.35, porosity \u2265 0.08, Sw \u2264 0.60\n\n**Note:** The Viking Group interval contains negative porosity values (113 samples below zero) indicating potential density inversion, likely from high-density minerals or borehole conditions. The sandstone matrix assumption should be verified against core or cuttings. The pay discovered is highly fragmented and represents a marginal play fairway in this well.",
+  "tools_called": [
+    "get_well_info",
+    "compute_vshale",
+    "compute_porosity",
+    "compute_sw_archie",
+    "flag_net_reservoir"
+  ],
+  "steps": 5,
+  "stop_reason": "completed",
+  "scope": {
+    "in_scope": true,
+    "reason": "references a well in the dataset",
+    "decided_by": "well_reference",
+    "cost_usd": 0.0
+  },
+  "grounding": {
+    "numbers_in_answer": 18,
+    "grounded": 18,
+    "ungrounded": [],
+    "grounding_rate": 1.0
+  },
+  "assumptions": [
+    {
+      "parameter": "gr_clean",
+      "value": 67.07107696533203,
+      "units": "API",
+      "reason": "5th percentile of GR in this interval"
+    },
+    {
+      "parameter": "gr_shale",
+      "value": 187.65228881835938,
+      "units": "API",
+      "reason": "95th percentile of GR in this interval"
+    },
+    {
+      "parameter": "rho_matrix",
+      "value": 2.65,
+      "units": "g/cm3",
+      "reason": "sandstone matrix"
+    },
+    {
+      "parameter": "rho_fluid",
+      "value": 1.0,
+      "units": "g/cm3",
+      "reason": "fresh mud filtrate"
+    },
+    {
+      "parameter": "vsh_max",
+      "value": 0.35,
+      "units": "v/v",
+      "reason": "conventional clastic cut-off"
+    },
+    {
+      "parameter": "phi_min",
+      "value": 0.08,
+      "units": "v/v",
+      "reason": "conventional clastic cut-off"
+    },
+    {
+      "parameter": "sw_max",
+      "value": 0.6,
+      "units": "v/v",
+      "reason": "conventional clastic cut-off"
+    }
+  ],
+  "cost": {
+    "run_id": "run_86467231",
+    "calls": 6,
+    "input_tokens": 811,
+    "output_tokens": 1093,
+    "cache_creation_tokens": 8212,
+    "cache_read_tokens": 35438,
+    "cache_hit_rate": 0.978,
+    "total_cost_usd": 0.020085,
+    "by_label": {
+      "act": {
+        "calls": 5,
+        "cost_usd": 0.018447
+      },
+      "plan": {
+        "calls": 1,
+        "cost_usd": 0.001637
+      }
+    },
+    "warnings": [],
+    "log": "D:\\dev\\petrophysics-agent\\outputs\\demo\\run_86467231\\usage.jsonl"
+  },
+  "elapsed_s": 13.764,
+  "trace": [
+    {
+      "kind": "scope",
+      "name": "scope_guard",
+      "payload": {
+        "in_scope": true,
+        "reason": "references a well in the dataset",
+        "decided_by": "well_reference",
+        "cost_usd": 0.0
+      },
+      "elapsed_s": 0.0
+    },
+    {
+      "kind": "plan",
+      "name": "plan",
+      "payload": {
+        "steps": [
+          "1. get_well_info - to confirm the well exists, check available curves, and verify the Viking Group zone name",
+          "2. compute_vshale - to calculate shale volume over Viking Group using Larionov older-rocks method",
+          "3. compute_porosity - to calculate porosity over Viking Group",
+          "4. compute_sw_archie - to calculate water saturation using porosity, shale volume, and Rw = 0.05 ohm.m",
+          "5. flag_net_reservoir - to apply cut-offs and compute net pay using Vsh, porosity, and saturation results"
+        ]
+      },
+      "elapsed_s": 2.344
+    },
+    {
+      "kind": "model",
+      "name": "act",
+      "payload": {
+        "step": 1,
+        "stop_reason": "tool_use",
+        "tool_calls": [
+          "get_well_info"
+        ],
+        "text_preview": "I'll help you calculate the net pay in the Viking Group for well 35/11-11. Let me start by getting information about the well and then work through the calculation chain."
+      },
+      "elapsed_s": 1.131
+    },
+    {
+      "kind": "tool_call",
+      "name": "get_well_info",
+      "payload": {
+        "arguments": {
+          "well": "35/11-11"
+        }
+      },
+      "elapsed_s": 0.0
+    },
+    {
+      "kind": "tool_result",
+      "name": "get_well_info",
+      "payload": {
+        "ok": true,
+        "error": null,
+        "warnings": [],
+        "value_preview": "{\"well\": \"35/11-11\", \"depth_min_m\": 1245.17, \"depth_max_m\": 3214.79, \"sample_interval_m\": 0.152, \"n_samples\": 12844, \"curves\": [{\"mnemonic\": \"CALI\", \"units\": \"in\", \"description\": \"Caliper \\u2014 borehole diameter; the primary hole-quality c"
+      },
+      "elapsed_s": 0.011
+    },
+    {
+      "kind": "model",
+      "name": "act",
+      "payload": {
+        "step": 2,
+        "stop_reason": "tool_use",
+        "tool_calls": [
+          "compute_vshale",
+          "compute_porosity"
+        ],
+        "text_preview": "Good! The Viking Group is present from 2469.08 to 3005.03 m. Now I'll compute shale volume, porosity, and water saturation for this interval, then flag the net pay."
+      },
+      "elapsed_s": 2.207
+    },
+    {
+      "kind": "tool_call",
+      "name": "compute_vshale",
+      "payload": {
+        "arguments": {
+          "well": "35/11-11",
+          "zone": "VIKING GP.",
+          "method": "larionov_older"
+        }
+      },
+      "elapsed_s": 0.0
+    },
+    {
+      "kind": "tool_result",
+      "name": "compute_vshale",
+      "payload": {
+        "ok": true,
+        "error": null,
+        "warnings": [
+          "assumed gr_clean = 67.0711 API (5th percentile of GR in this interval); state this in your answer",
+          "assumed gr_shale = 187.652 API (95th percentile of GR in this interval); state this in your answer"
+        ],
+        "value_preview": "{\"result_id\": \"VSH_1\", \"method\": \"larionov_older\", \"gr_clean_api\": 67.1, \"gr_shale_api\": 187.7, \"statistics\": {\"n\": 3457, \"n_valid\": 3457, \"null_fraction\": 0.0, \"mean\": 0.2887, \"std\": 0.2541, \"min\": 0.0, \"p10\": 0.0291, \"p50\": 0.2213, \"p90\":"
+      },
+      "elapsed_s": 0.003
+    },
+    {
+      "kind": "tool_call",
+      "name": "compute_porosity",
+      "payload": {
+        "arguments": {
+          "well": "35/11-11",
+          "zone": "VIKING GP.",
+          "method": "density"
+        }
+      },
+      "elapsed_s": 0.0
+    },
+    {
+      "kind": "tool_result",
+      "name": "compute_porosity",
+      "payload": {
+        "ok": true,
+        "error": null,
+        "warnings": [
+          "assumed rho_matrix = 2.65 g/cm3 (sandstone matrix); state this in your answer",
+          "assumed rho_fluid = 1 g/cm3 (fresh mud filtrate); state this in your answer",
+          "113 sample(s) below the physical minimum 0.0 v/v (min -0.08002)",
+          "1 sample(s) (0.0%) above the typical maximum 0.4 v/v. Above 0.40 is possible in chalk or unconsolidated sand, but far more often indicates a wrong matrix density."
+        ],
+        "value_preview": "{\"result_id\": \"PHI_1\", \"porosity_type\": \"total\", \"method\": \"density\", \"statistics\": {\"n\": 3457, \"n_valid\": 3457, \"null_fraction\": 0.0, \"mean\": 0.0942, \"std\": 0.0741, \"min\": -0.08, \"p10\": 0.0271, \"p50\": 0.0605, \"p90\": 0.2126, \"max\": 0.4111}}"
+      },
+      "elapsed_s": 0.002
+    },
+    {
+      "kind": "model",
+      "name": "act",
+      "payload": {
+        "step": 3,
+        "stop_reason": "tool_use",
+        "tool_calls": [
+          "compute_sw_archie"
+        ],
+        "text_preview": "Good. Now I'll compute water saturation using Archie's equation with Rw = 0.05 ohm.m:"
+      },
+      "elapsed_s": 1.796
+    },
+    {
+      "kind": "tool_call",
+      "name": "compute_sw_archie",
+      "payload": {
+        "arguments": {
+          "phi_result_id": "PHI_1",
+          "rw": 0.05,
+          "vsh_result_id": "VSH_1"
+        }
+      },
+      "elapsed_s": 0.0
+    },
+    {
+      "kind": "tool_result",
+      "name": "compute_sw_archie",
+      "payload": {
+        "ok": true,
+        "error": null,
+        "warnings": [],
+        "value_preview": "{\"result_id\": \"SW_1\", \"statistics\": {\"n\": 3457, \"n_valid\": 3344, \"null_fraction\": 0.0327, \"mean\": 0.9258, \"std\": 0.1375, \"min\": 0.2931, \"p10\": 0.7142, \"p50\": 1.0, \"p90\": 1.0, \"max\": 1.0}, \"bulk_volume_water\": {\"n\": 3457, \"n_valid\": 3344, \"n"
+      },
+      "elapsed_s": 0.002
+    },
+    {
+      "kind": "model",
+      "name": "act",
+      "payload": {
+        "step": 4,
+        "stop_reason": "tool_use",
+        "tool_calls": [
+          "flag_net_reservoir"
+        ],
+        "text_preview": "Now I'll flag the net pay using the standard cut-offs:"
+      },
+      "elapsed_s": 1.409
+    },
+    {
+      "kind": "tool_call",
+      "name": "flag_net_reservoir",
+      "payload": {
+        "arguments": {
+          "vsh_result_id": "VSH_1",
+          "phi_result_id": "PHI_1",
+          "sw_result_id": "SW_1"
+        }
+      },
+      "elapsed_s": 0.0
+    },
+    {
+      "kind": "tool_result",
+      "name": "flag_net_reservoir",
+      "payload": {
+        "ok": true,
+        "error": null,
+        "warnings": [
+          "assumed vsh_max = 0.35 v/v (conventional clastic cut-off); state this in your answer",
+          "assumed phi_min = 0.08 v/v (conventional clastic cut-off); state this in your answer",
+          "assumed sw_max = 0.6 v/v (conventional clastic cut-off); state this in your answer"
+        ],
+        "value_preview": "{\"kind\": \"net pay\", \"gross_thickness_m\": 536.1, \"net_thickness_m\": 4.72, \"net_to_gross\": 0.009, \"n_intervals\": 3, \"intervals\": [{\"top_m\": 2888.75, \"base_m\": 2889.51, \"thickness_m\": 0.76}, {\"top_m\": 2903.49, \"base_m\": 2904.1, \"thickness_m\": "
+      },
+      "elapsed_s": 0.001
+    },
+    {
+      "kind": "model",
+      "name": "act",
+      "payload": {
+        "step": 5,
+        "stop_reason": "end_turn",
+        "tool_calls": [],
+        "text_preview": "## Net Pay Summary for Viking Group, Well 35/11-11\n\n**Net pay: 4.72 m** (3 intervals totalling 0.9% net-to-gross)\n\nThe flagged pay intervals are:\n- 2888.75\u20132889.51 m (0.76 m)\n- 2903.49\u20132904.10 m (0.61"
+      },
+      "elapsed_s": 4.846
+    },
+    {
+      "kind": "reflect",
+      "name": "reflect",
+      "payload": {
+        "grounding": {
+          "numbers_in_answer": 18,
+          "grounded": 18,
+          "ungrounded": [],
+          "grounding_rate": 1.0
+        },
+        "revisit": false,
+        "revisions": 0
+      },
+      "elapsed_s": 0.001
+    },
+    {
+      "kind": "answer",
+      "name": "answer",
+      "payload": {
+        "length": 997
+      },
+      "elapsed_s": 0.0
+    }
+  ],
+  "label": "multi_step"
+}

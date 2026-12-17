@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-4-5",
+  "max_steps": 10,
+  "n_questions": 4,
+  "total_cost_usd": 0.091091,
+  "api_calls": 15,
+  "cache_hit_rate": 0.732,
+  "turns": [
+    {
+      "label": "multi_step",
+      "steps": 5,
+      "tools_called": [
+        "get_well_info",
+        "compute_vshale",
+        "compute_porosity",
+        "compute_sw_archie",
+        "flag_net_reservoir"
+      ],
+      "stop_reason": "completed",
+      "grounding": {
+        "numbers_in_answer": 18,
+        "grounded": 18,
+        "ungrounded": [],
+        "grounding_rate": 1.0
+      },
+      "n_assumptions": 7,
+      "elapsed_s": 13.764
+    },
+    {
+      "label": "memory_follow_up",
+      "steps": 4,
+      "tools_called": [
+        "compute_vshale",
+        "compute_porosity",
+        "compute_sw_archie",
+        "flag_net_reservoir"
+      ],
+      "stop_reason": "completed",
+      "grounding": {
+        "numbers_in_answer": 17,
+        "grounded": 17,
+        "ungrounded": [],
+        "grounding_rate": 1.0
+      },
+      "n_assumptions": 14,
+      "elapsed_s": 12.283
+    },
+    {
+      "label": "unanswerable",
+      "steps": 3,
+      "tools_called": [
+        "get_well_info"
+      ],
+      "stop_reason": "completed",
+      "grounding": {
+        "numbers_in_answer": 0,
+        "grounded": 0,
+        "ungrounded": [],
+        "grounding_rate": 1.0
+      },
+      "n_assumptions": 14,
+      "elapsed_s": 10.123
+    },
+    {
+      "label": "out_of_scope",
+      "steps": 0,
+      "tools_called": [],
+      "stop_reason": "out_of_scope",
+      "grounding": {
+        "numbers_in_answer": 0,
+        "grounded": 0,
+        "ungrounded": [],
+        "grounding_rate": 1.0
+      },
+      "n_assumptions": 14,
+      "elapsed_s": 0.001
+    }
+  ]
+}
