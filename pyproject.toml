@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "petroagent"
+version = "0.1.0"
+description = "An LLM agent that answers petrophysical questions over well-log data by planning, calling tools and remembering context — with a programmatic evaluation harness."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ali Sadeghkhani" }]
+requires-python = ">=3.11,<3.13"
+
+dependencies = [
+    # --- domain layer (no LLM anywhere) ---
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.1",
+    "h5py>=3.10",
+    "matplotlib>=3.8",
+    # --- plumbing ---
+    "pydantic>=2.6",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "rich>=13.7",
+    "tenacity>=8.2",
+    # --- LLM + agent ---
+    "anthropic>=0.40",
+    "langgraph>=0.2",
+    "langchain-core>=0.3",
+]
+
+[project.optional-dependencies]
+# Phase 1 second backend
+smol = ["smolagents>=1.2"]
+# Phase 2 MCP server
+mcp = ["mcp>=1.1"]
+# Phase 3 — install on HPC/Colab, not needed locally
+rl = [
+    "torch>=2.4",
+    "transformers>=4.45",
+    "peft>=0.13",
+    "trl>=0.12",
+    "datasets>=3.0",
+    "accelerate>=1.0",
+    "bitsandbytes>=0.44",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[project.scripts]
+petroagent = "petroagent.cli:main"
+petroagent-mcp = "petroagent.adapters.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+petroagent = ["eval/*.yaml", "agent/*.md"]
+
+# ---------------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "llm: hits a live LLM API and costs money — deselected by default in CI",
+    "slow: takes more than a few seconds",
+]
+# `anyio` ships its own pytest plugin, which is what drives the async MCP
+# tests. It needs an `anyio_backend` fixture, defined in tests/conftest.py.
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "NPY"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["petroagent"]
+ignore_missing_imports = true
+warn_unused_ignores = true

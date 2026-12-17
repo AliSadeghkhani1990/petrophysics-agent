@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------------------
+# SECRETS — this repo is public. Nothing below this header may ever be committed.
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.*
+**/api_key*
+.anthropic/
+
+# ---------------------------------------------------------------------------
+# Private working notes — kept on disk, never published
+# ---------------------------------------------------------------------------
+docs/WALKTHROUGH.md
+docs/WALKTHROUGH.local.backup
+
+# ---------------------------------------------------------------------------
+# Data — fetched by scripts/fetch_data.py, never committed (licence + size)
+# ---------------------------------------------------------------------------
+data/raw/
+data/processed/
+data/**/*.csv
+data/**/*.h5
+data/**/*.hdf5
+data/**/*.las
+data/**/*.zip
+!tests/fixtures/**
+
+# Run artefacts
+outputs/
+# ...except the committed demo traces, which are the README's evidence
+!outputs/demo/
+!outputs/demo/*.json
+runs/
+*.png
+!docs/img/*.png
+!README_assets/*.png
+
+# Model weights / adapters
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+checkpoints/
+adapters/*/
+!src/petroagent/adapters/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# HPC / editors / OS
+# ---------------------------------------------------------------------------
+slurm-*.out
+*.sbatch.log
+wandb/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

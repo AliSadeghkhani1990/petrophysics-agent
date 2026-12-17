@@ -1,0 +1,154 @@
+{
+  "criteria": {
+    "essential_curves": [
+      "GR",
+      "RHOB",
+      "NPHI",
+      "RDEP"
+    ],
+    "min_coverage": 0.9,
+    "min_samples": 3000,
+    "must_penetrate_group": [
+      "BAAT GP.",
+      "DUNLIN GP.",
+      "HEGRE GP.",
+      "VESTLAND GP.",
+      "VIKING GP."
+    ],
+    "selection": "best-ranked well per quadrant first, then by rank"
+  },
+  "wells": [
+    {
+      "well": "35/11-11",
+      "n_samples": 12844,
+      "depth_m": [
+        1245.2,
+        3214.8
+      ],
+      "essential_coverage": 0.999,
+      "reservoir_samples": 4814,
+      "quadrant": "35"
+    },
+    {
+      "well": "31/2-19 S",
+      "n_samples": 16455,
+      "depth_m": [
+        1537.3,
+        4076.3
+      ],
+      "essential_coverage": 0.998,
+      "reservoir_samples": 9614,
+      "quadrant": "31"
+    },
+    {
+      "well": "34/12-1",
+      "n_samples": 9350,
+      "depth_m": [
+        3166.9,
+        4692.7
+      ],
+      "essential_coverage": 0.981,
+      "reservoir_samples": 3326,
+      "quadrant": "34"
+    },
+    {
+      "well": "33/9-17",
+      "n_samples": 17718,
+      "depth_m": [
+        515.6,
+        3208.6
+      ],
+      "essential_coverage": 0.979,
+      "reservoir_samples": 1123,
+      "quadrant": "33"
+    },
+    {
+      "well": "16/5-3",
+      "n_samples": 3021,
+      "depth_m": [
+        1509.0,
+        1968.8
+      ],
+      "essential_coverage": 0.986,
+      "reservoir_samples": 461,
+      "quadrant": "16"
+    },
+    {
+      "well": "25/11-5",
+      "n_samples": 5060,
+      "depth_m": [
+        1388.1,
+        2157.1
+      ],
+      "essential_coverage": 1.0,
+      "reservoir_samples": 1363,
+      "quadrant": "25"
+    },
+    {
+      "well": "32/2-1",
+      "n_samples": 3049,
+      "depth_m": [
+        830.2,
+        1294.1
+      ],
+      "essential_coverage": 0.968,
+      "reservoir_samples": 3049,
+      "quadrant": "32"
+    },
+    {
+      "well": "30/3-5 S",
+      "n_samples": 4382,
+      "depth_m": [
+        3892.1,
+        4561.0
+      ],
+      "essential_coverage": 1.0,
+      "reservoir_samples": 4382,
+      "quadrant": "30"
+    },
+    {
+      "well": "36/7-3",
+      "n_samples": 3628,
+      "depth_m": [
+        2391.1,
+        2948.2
+      ],
+      "essential_coverage": 0.956,
+      "reservoir_samples": 582,
+      "quadrant": "36"
+    },
+    {
+      "well": "35/9-10 S",
+      "n_samples": 4313,
+      "depth_m": [
+        2950.0,
+        3605.4
+      ],
+      "essential_coverage": 0.997,
+      "reservoir_samples": 3721,
+      "quadrant": "35"
+    },
+    {
+      "well": "35/11-10",
+      "n_samples": 6206,
+      "depth_m": [
+        1942.3,
+        2885.5
+      ],
+      "essential_coverage": 0.989,
+      "reservoir_samples": 6056,
+      "quadrant": "35"
+    },
+    {
+      "well": "31/3-4",
+      "n_samples": 5377,
+      "depth_m": [
+        1288.0,
+        2115.2
+      ],
+      "essential_coverage": 0.995,
+      "reservoir_samples": 3116,
+      "quadrant": "31"
+    }
+  ]
+}

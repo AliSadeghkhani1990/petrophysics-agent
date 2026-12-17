@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Block commits that would leak a secret into a public repo.
+# Install with: bash scripts/install_hooks.sh
+#
+# Design note: a secret scanner that produces false positives gets bypassed with
+# --no-verify within a week, at which point it protects nothing. So it does two
+# things: matches credential shapes on ADDED lines only, then discards matches
+# that are obviously placeholders (repeated-character runs, "example", "xxxx").
+# A real key is high-entropy; a placeholder is not.
+set -uo pipefail
+
+fail=0
+
+# --- 1. Never commit a .env, whatever .gitignore currently says ---------------
+if git diff --cached --name-only | grep -aEq '(^|/)\.env(\.|$)'; then
+  if git diff --cached --name-only | grep -aEv '\.env\.example$' | grep -aEq '(^|/)\.env(\.|$)'; then
+    echo "BLOCKED: a .env file is staged. Never commit it." >&2
+    fail=1
+  fi
+fi
+
+# --- 2. Credential-shaped strings on added lines ------------------------------
+# Both greps must be ERE: in GNU basic regex `\+` is the one-or-more quantifier,
+# not a literal plus, so `^\+\+\+` silently matches everything and disables the
+# check without failing. That bug is why install_hooks.sh self-tests.
+patterns='sk-ant-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|hf_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{30,}'
+
+# A match is treated as a placeholder if it repeats one character 6+ times, or
+# the line opts out explicitly. Escape hatch for the rare legitimate case:
+#     SOME_LINE   # pragma: allowlist secret
+placeholder='(.)\1{5,}|[Xx]{4,}|example|placeholder|redacted|FAKE|your[-_]?key|dummy|pragma: allowlist secret'
+
+candidates=$(git diff --cached --unified=0 --diff-filter=ACM -- . \
+             | grep -aE '^\+' | grep -avE '^\+\+\+' \
+             | grep -aE "$patterns" || true)
+
+hits=""
+if [ -n "$candidates" ]; then
+  # grep -P for the backreference in `placeholder`; fall back to -E without it
+  # on systems built without PCRE.
+  if echo x | grep -qP 'x' 2>/dev/null; then
+    hits=$(printf '%s\n' "$candidates" | grep -avP "$placeholder" || true)
+  else
+    hits=$(printf '%s\n' "$candidates" | grep -avE '[Xx]{4,}|example|placeholder|redacted|FAKE|dummy|pragma: allowlist secret' || true)
+  fi
+fi
+
+if [ -n "$hits" ]; then
+  echo "BLOCKED: staged changes look like they contain a live credential:" >&2
+  printf '%s\n' "$hits" | sed 's/^/    /' >&2
+  echo "" >&2
+  echo "If this is a placeholder, make it obviously fake (sk-ant-xxxx...) or append" >&2
+  echo "    # pragma: allowlist secret" >&2
+  fail=1
+fi
+
+if [ "$fail" -ne 0 ]; then
+  echo "" >&2
+  echo "Commit aborted. Override only if you are certain: git commit --no-verify" >&2
+  exit 1
+fi
+
+exit 0

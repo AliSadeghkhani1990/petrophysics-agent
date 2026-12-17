@@ -1,0 +1,42 @@
+# Reproducible environment for petroagent (Phases 0-2).
+#
+#   conda env create -f environment.yml
+#   conda activate petroagent
+#   python scripts/check_setup.py
+#
+# Python is pinned to 3.11: PyTorch and several dependencies do not yet support
+# 3.13/3.14, and 3.11 is what HPC modules typically provide for Phase 3.
+#
+# ---------------------------------------------------------------------------
+# Why conda supplies ONLY python and pip
+# ---------------------------------------------------------------------------
+# An earlier version of this file listed numpy, scipy, pandas, h5py and
+# matplotlib as conda dependencies *and* let pip install the package with its
+# own numpy requirement. pip then installed a newer numpy over conda's, leaving
+# conda's matplotlib linked against a numpy ABI that no longer existed.
+#
+# The failure mode was nasty: matplotlib imported fine, created figures fine,
+# and then the process died inside the Agg rasteriser with a native exit code
+# and no Python traceback. Nothing in the error pointed at numpy.
+#
+# Mixing conda and pip for compiled packages is the standard way to produce
+# this. One installer owns the binary stack, and here that is pip.
+# ---------------------------------------------------------------------------
+#
+# Phase 3 (torch/transformers/peft/trl) is deliberately not here -- it is
+# installed separately on HPC or Colab via `pip install -e ".[rl]"`, so a laptop
+# clone stays small.
+
+name: petroagent
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.11
+  - pip>=24.0
+
+  # Everything else, including the compiled scientific stack, comes from pip so
+  # that a single installer owns the ABI. Do not add compiled packages above.
+  - pip:
+      - -e .[dev,smol,mcp]

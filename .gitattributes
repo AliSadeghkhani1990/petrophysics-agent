@@ -1,0 +1,21 @@
+# Normalise line endings. Authored on Windows, run on Linux HPC — CRLF in a shell
+# script produces `bad interpreter: /usr/bin/env bash^M`, which is a confusing way
+# to lose an afternoon.
+* text=auto eol=lf
+
+*.sh        text eol=lf
+*.sbatch    text eol=lf
+scripts/pre-commit text eol=lf
+
+*.bat       text eol=crlf
+*.ps1       text eol=crlf
+
+# Binary — never touch
+*.h5        binary
+*.hdf5      binary
+*.png       binary
+*.safetensors binary
+*.pt        binary
+
+# Keep notebook diffs readable-ish
+*.ipynb     text eol=lf
